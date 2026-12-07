@@ -1,0 +1,2 @@
+# Skill files ship with the board: the same text on every checkout (a Windows checkout turned them into CRLF)
+skills/** text eol=lf

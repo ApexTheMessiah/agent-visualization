@@ -1,0 +1,29 @@
+# The app targets Windows; development also happens on Linux. This runs the Node tests on real Windows so the
+# path, case and git behaviour the code relies on is checked there, and on Linux, where development happens. Unit tests only: no Claude, no browser.
+name: tests
+on:
+  push:
+    branches: [main]
+    paths: ['server/**', 'web/**', '.github/workflows/test.yml']
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test "server/*.test.js" "web/*.test.js"
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test "server/*.test.js" "web/*.test.js"

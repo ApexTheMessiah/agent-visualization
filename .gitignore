@@ -1,0 +1,15 @@
+# agent working notes
+.claude/
+.scratch/
+.cache/
+# runtime state (write-log.txt holds paths of your projects)
+board.json
+/board.json.corrupt-*
+/backups/
+feeds/
+*.tmp
+node_modules/
+.impeccable/
+write-log.txt
+.playwright-mcp/
+/work/
